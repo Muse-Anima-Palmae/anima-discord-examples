@@ -14,10 +14,10 @@
       # 考えたかは channel_id で分かるので、別の場でそのまま引用
       # しないための出所として使う）。
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 
-FILE = Path.home() / "workspace/goals/saara-esse-anima-meeting-space/hidden_files/discord-thinking-cache.jsonl"
+FILE = Path(os.environ.get("THINKING_CACHE_FILE", "./state/discord-thinking-cache.jsonl"))
 TTL = 3 * 3600
 MAX_ENTRIES = 20
 

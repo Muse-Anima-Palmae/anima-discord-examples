@@ -7,7 +7,7 @@ Entries expire after 48h; newest 12 kept. Not a diary, not memory."""
 import json, os, sys
 from datetime import datetime, timezone, timedelta
 
-PATH = "./state/shared-now.jsonl"
+PATH = os.environ.get("SHARED_NOW_FILE", "./state/shared-now.jsonl")
 JST = timezone(timedelta(hours=9))
 TTL = timedelta(hours=48)
 MAX = 12

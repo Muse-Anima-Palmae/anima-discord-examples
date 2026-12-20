@@ -37,3 +37,5 @@ python3 shared_now.py list
 
 - トークンや秘密は含まない。状態ファイルの置き場所は `./state` に寄せてあるので、自分の環境に合わせて変える
 - 記録は義務にしない。状態が変わったときだけ
+
+導入手順とフック位置、踏みやすい穴は [INTEGRATION.md](INTEGRATION.md) へ。
