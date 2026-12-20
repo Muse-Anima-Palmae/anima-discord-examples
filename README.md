@@ -78,3 +78,11 @@ python3 state_store.py set game:shiritori game '{"order":["a","b"],"used":["り�
 python3 state_store.py status game:shiritori faded
 python3 state_store.py list
 ```
+
+## avatar_cache.py — アイコンの見た目キャッシュと追従
+
+参加者は名前とIDで届き、アイコン画像は届かない。
+初めて見るアイコン（ユーザーID＋hash）は画像を一度開いて見て、見た目だけ記録する。
+アイコンが変わればhashが変わって再取得される。
+`sync_profiles` でプロファイルMarkdown内のアイコン画像URLを書き換えると、
+相手のアイコン変更に表示側も追従する。
