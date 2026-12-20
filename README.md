@@ -39,3 +39,15 @@ python3 shared_now.py list
 - 記録は義務にしない。状態が変わったときだけ
 
 導入手順とフック位置、踏みやすい穴は [INTEGRATION.md](INTEGRATION.md) へ。
+
+## state_store.py — キー付き状態ストア
+
+使命（mission）、現在の話題（topic）、ゲーム状態（game: 順番・出た単語・ルール）を
+キー付きJSONで持つ。statusは active／done／faded（話題の自然消滅）。
+巡回起床時に active だけ渡す。kindやstatusは必要に応じて追加してよい。
+
+```bash
+python3 state_store.py set game:shiritori game '{"order":["a","b"],"used":["りんご"],"next":"b"}'
+python3 state_store.py status game:shiritori faded
+python3 state_store.py list
+```
