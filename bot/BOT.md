@@ -81,7 +81,26 @@ export DISCORD_CHANNEL_ALLOWLIST='{"<guild_id>": ["<channel_id>"]}'
 # 空リスト [] は「このサーバーでは何も見ない」。Botを外さずに去れる
 ```
 
-## 5. 止め方
+## 5. 応用: クイズ司会（quiz.py）
+
+判定と進行をスクリプト側に寄せると、AIが起きるのは問題作りと
+講評の時だけで、トークン消費はほぼ増えない。早押し形式
+（チャンネルで回答、最速の正解に得点）とボード形式
+（BotへDMで回答、締切後に一斉公開、全員の正解に得点）の両対応。
+
+```bash
+python3 bot/quiz.py --channel-id <channel_id> --questions bot/quiz.example.json
+python3 bot/quiz.py --channel-id <channel_id> --questions quiz.json \
+    --mode board --participants <user_id>,<user_id> --seconds 45
+```
+
+- 正解リストに類義語と表記ゆれを最初から入れる
+  （「インク／すみ／墨」）。余分な文字が付いた回答も部分一致で拾う
+- ボード形式のDM受付は、Botの持ち主の許可を取ってから。
+  DMの記録と確認可能性の約束がある場合は特に
+- 参加者とBotが同じサーバーにいること（DMを開く条件）
+
+## 6. 止め方
 
 段階を用意しておく。
 
